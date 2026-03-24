@@ -1,0 +1,236 @@
+/* Estilos gerais */
+
+body {
+    display: grid;
+    grid-template-areas: 
+        'header header'
+        'nav main'
+        'footer footer';
+    grid-template-columns: 15% 85%;
+    grid-template-rows: 18% auto 7%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    grid-area: header;
+    background-color: rgb(183, 212, 238);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 15vh;
+    color: rgb(0, 0, 0);
+    font-size: 3vh;
+    border: 3px solid black;
+}
+
+.logo {
+    width: 8%;
+    height: 100%;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+}
+
+.nav {
+    grid-area: nav;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid black;
+}
+
+.main {
+    grid-area: main;
+    padding: 2%;
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+}
+
+.grid_geral {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2%;
+    width: 100%;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: rgb(70, 69, 69);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Estilos para grid_tenis */
+
+.grid_tenis {
+    border-bottom: 1px solid rgb(0, 0, 0);
+    display: grid;
+    grid-template-areas: 
+        'nome nome'
+        'foto preco'
+        'foto info';
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 33% 33% 33%;
+    height: auto;
+    padding: 1rem;
+}
+
+.nome, .foto, .preco, .info {
+    display: flex;
+    align-items: center;
+    color: black;
+    font-size: 1.2vw;
+}
+
+.foto {
+    grid-area: foto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nome {
+    grid-area: nome;
+    justify-content: center;
+    font-size: 1.3vw;
+    background-color: rgb(196, 195, 195);
+    border: 1px solid black;
+}
+
+.preco {
+    grid-area: preco;
+}
+
+.info {
+    grid-area: info;
+}
+
+.filtro {
+    padding-bottom: 5%;
+    color: rgb(255, 255, 255);
+    border: 5px solid black;
+    background-color: rgb(77, 135, 187);
+}
+
+.botao {
+    background-color: aqua;
+}
+
+.comprar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    margin: 5vh 3vh 0.5vh 0;
+}
+
+.comprar a {
+    background-color: rgb(0, 132, 255);
+    color: rgb(255, 255, 255);
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 8px;
+    line-height: 24px;
+    transition: all 0.25s ease;
+    font-weight: 600;
+    font-size: 10px;
+    display: flex;
+    width: 100%;
+    max-width: 280px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Media queries para responsividade */
+
+@media (max-width: 1200px) {
+    .grid_geral {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .header {
+        font-size: 2.5vh;
+    }
+
+    .grid_tenis {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'nome'
+            'foto'
+            'preco'
+            'info';
+    }
+
+    .nome, .preco, .info {
+        font-size: 1.5vw;
+    }
+
+    .comprar a {
+        font-size: 12px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'header'
+            'main'
+            'footer';
+    }
+
+    .header {
+        font-size: 2vh;
+    }
+
+    .grid_geral {
+        grid-template-columns: 1fr;
+    }
+
+    .grid_tenis {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'nome'
+            'foto'
+            'preco'
+            'info';
+    }
+
+    .nome, .preco, .info {
+        font-size: 4vw;
+    }
+
+    .comprar a {
+        font-size: 14px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        font-size: 1.5vh;
+    }
+
+    .grid_tenis {
+        grid-template-areas:
+            'nome'
+            'foto'
+            'preco'
+            'info';
+        padding: 0.5rem;
+    }
+
+    .nome, .preco, .info {
+        font-size: 5vw;
+    }
+
+    .comprar a {
+        font-size: 16px;
+        width: 100%;
+    }
+}
